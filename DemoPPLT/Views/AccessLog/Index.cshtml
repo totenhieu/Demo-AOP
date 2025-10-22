@@ -1,0 +1,27 @@
+﻿@model IEnumerable<DemoPPLT.Models.AccessLog>
+
+<h2>Lịch sử truy cập hệ thống</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Tài khoản</th>
+            <th>Vai trò</th>
+            <th>Hành động</th>
+            <th>Kết quả</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in Model)
+        {
+            <tr>
+                <td>@log.Time.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                <td>@log.Username</td>
+                <td>@log.Role</td>
+                <td>@log.ActionName</td>
+                <td>@log.Result</td>
+            </tr>
+        }
+    </tbody>
+</table>
